@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 10 November 2026
+Last updated: 28 November 2026
 
 This privacy policy describes how the apps published by the Pimalaya project handle your data: the Android app and the command-line, terminal and desktop clients that connect to your mail, contacts and calendar accounts (the "apps"), and this website. The apps are free and open-source software; their source code is available at https://github.com/pimalaya.
 
@@ -33,14 +33,14 @@ The apps make network connections only to:
 
 ## Google user data
 
-This section covers the data an app receives from Google's APIs (Gmail, Google Calendar, Google Tasks and Google People) when you connect a Google account, whichever app you connect it in.
+This section covers the data an app receives from Google when you connect a Google account, whichever app you connect it in: through the Gmail, Google Calendar, Google Tasks and Google People APIs, Gmail's IMAP and SMTP servers, and Google Calendar's CalDAV server.
 
 ### Data accessed
 
 For the parts of the account you choose to connect, an app accesses:
 
 - **Gmail**: your messages, labels and sending addresses;
-- **Google Calendar**: your list of calendars and the events in them;
+- **Google Calendar**: your calendars, their sharing rules and settings, your free/busy information, and the events in them;
 - **Google Tasks**: your task lists and their tasks;
 - **Google Contacts**: your contacts and their labels;
 - **your account's address**, to check that you signed in with the account you entered.
@@ -49,7 +49,7 @@ The apps derive no aggregated or anonymized data from it.
 
 ### How the data is used
 
-Only to provide an app's features to you on your device: to read, search, send, label, move and delete your mail; to read, create, change and delete events, and to invite the guests you add; to read, create, complete, change and delete tasks; to read, create, change and delete contacts and their labels; and to keep the app's copy in sync with your account. It is never used for advertising, never used to develop, improve or train any artificial intelligence or machine learning model, and never read by anyone but you.
+Only to provide an app's features to you on your device: to read, search, send, label, move and delete your mail; to read, create, change and delete events, and to invite the guests you add; to create, rename, share and delete calendars; to read, create, complete, change and delete tasks; to read, create, change and delete contacts and their labels; and to keep the app's copy in sync with your account. It is never used for advertising, never used to develop, improve or train any artificial intelligence or machine learning model, and never read by anyone but you.
 
 ### Sharing and transfer
 
