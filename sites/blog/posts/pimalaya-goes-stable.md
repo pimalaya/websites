@@ -21,7 +21,7 @@ Most of them are majors, and they all break something for somebody. This post ex
 
 In [Another year with NLnet](https://blog.pimalaya.org/another-year-with-nlnet/) I said this year was about consolidation and about a standard for PIM on disk. This release is the result of both.
 
-The thing is, every piece is now connected:
+In fact, every piece is now connected:
 
 - All the CLIs sit on the same libs (IMAP, SMTP, JMAP, DAV, the Google and Microsoft APIs, OAuth, HTTP, TLS).
 - All the CLIs share the same kit: the same configuration loader, the same output contract, the same exit codes, the same REPL and the same MCP server.
@@ -33,7 +33,7 @@ The other reason is the contract. The CLIs are not only used by humans anymore: 
 
 ## How it was done
 
-Few things made this release possible.
+A few things made this release possible.
 
 **Specs before code.** Every repository has a cairn/ folder holding its living spec, its change proposals and a dated log. Every behaviour change goes through a proposal, then gets folded into the spec. This way the truth is written somewhere, and not only in my head.
 
@@ -41,9 +41,9 @@ Few things made this release possible.
 
 **One unified API, as a union.** Before, the commands shared by every backend were the *intersection* of what the backends could do: if one backend could not do it, nobody could. Now it is the *union*: each backend registers the capabilities it really serves, with the same observable result as the others, and a command an account cannot serve fails before even connecting, with a clear `capability-missing` code.
 
-**Measured gates for pimdir.** Audits always find something, so "no new finding" never ends. Instead, I built a test generator that produces stores, remote states and an oracle from a seed, and ran campaigns of 4,180 jobs against io-pimdir: crashes injected at every step, the search index checked against a full rebuild after each event, the sync engine replayed against scripted servers. The rule was simple: 2 campaigns in a row without any spec break, then freeze. Campaign 1 found one, campaigns 2 and 3 were clean, a late fix restarted the count, then campaigns 4 and 5 were clean. Freeze.
+**Measured gates for pimdir.** Audits always find something, so "no new finding" never ends. Instead, I built a test generator that produces stores, remote states and an oracle from a seed, and ran campaigns of 4,180 jobs against io-pimdir: crashes injected at every step, the search index checked against a full rebuild after each event, the sync engine replayed against scripted servers. The rule was simple: 2 campaigns in a row without any spec break, then freeze. Campaign 1 found one, campaigns 2 and 3 were clean, a late fix restarted the count, then campaigns 4 and 5 were clean, so I froze it.
 
-**Live tests on real providers.** Every CLI was tested against real accounts: Google, Microsoft, Fastmail and iCloud, plus few Chinese providers for Himalaya (QQ, 163, 139). A last "live night" just before the release found few bugs that went straight into the libs.
+**Live tests on real providers.** Every CLI was tested against real accounts: Google, Microsoft, Fastmail and iCloud, plus a few Chinese providers for Himalaya (QQ, 163, 139). A last "live night" just before the release found a few bugs that went straight into the libs.
 
 **Libs first, apps after.** The libs were released between the 13th and the 25th of November, the apps then moved to them without any patch or git pin. Everything you install comes from crates.io.
 
@@ -61,7 +61,7 @@ They are released together because a store holds sync state that follows the syn
 
 What `v1` means: *schema version 1 never changes*, every schema change is a migration, and a minor version only adds test cases. You can implement it in any language that speaks SQLite, use the I/O-free core of io-pimdir (like the Android app does, on the platform SQLite), or use its std client.
 
-Few days before the freeze, I compared it with [notmuch](https://notmuchmail.org/), which is the reference in this area. They do not do the same job (notmuch indexes mail files it does not own, pimdir owns the bodies, syncs them and holds other domains), but the search can be compared. On a store of 1 million messages from the Enron corpus, pimdir was ahead of notmuch on 50 of the 51 query measures and tied the last one, imported the million faster, and used a third of the memory. Stemming, regex and per-thread queries are still missing, they are on the list.
+A few days before the freeze, I compared it with [notmuch](https://notmuchmail.org/), which is the reference in this area. They do not do the same job (notmuch indexes mail files it does not own, pimdir owns the bodies, syncs them and holds other domains), but the search can be compared. On a store of 1 million messages from the Enron corpus, pimdir was ahead of notmuch on 50 of the 51 query measures and tied the last one, imported the million faster, and used a third of the memory. Stemming, regex and per-thread queries are still missing, they are on the list.
 
 One warning for the early adopters: **a store written by a draft version is refused**, never migrated. Sync it till nothing is pending with the last draft binary, move its directory aside, then let a release create and sync a new one.
 
@@ -77,7 +77,7 @@ This is the change many of you will not like, so let me explain it properly.
 
 Every CLI had a configuration wizard: you typed your email address, it discovered the servers, asked for the password, stored it in your keyring, and wrote the TOML for you. It is gone, from every CLI.
 
-**Why.** Few reasons, piled up:
+**Why.** A few reasons, piled up:
 
 - It was already broken. For Gmail, Microsoft and JMAP, the Himalaya wizard handed the sign-in to `ortie configure`, which Ortie `v3` removed. The path it proposed first for the most common providers simply failed.
 - It cost a lot. The Himalaya wizard alone was 14 files and about 4,000 lines, and 1.90 MB of a 20.3 MB binary. Same story in each CLI: server discovery, a keyring dialogue, a review screen and a TOML writer, inside tools whose job is to manage mails, contacts or calendars.
@@ -233,7 +233,7 @@ About upgrading:
 
 ## What comes next
 
-- **Neverest `v1.0.1`**, with few fixes already on their way, then JMAP sources.
+- **Neverest `v1.0.1`**, with a few fixes already on their way, then JMAP sources.
 - **Himalaya TUI**, with the onboarding of the Android app.
 - **The Android app**, already moved to pimdir sync `v1` and io-pimdir `v1.0`.
 - **pimdir search**: stemming, regex, per-thread queries, local labels and properties.

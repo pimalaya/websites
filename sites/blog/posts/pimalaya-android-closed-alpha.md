@@ -1,11 +1,11 @@
 ---
 title: Pimalaya for Android enters closed alpha
-description: The first Pimalaya app that gathers every domain the project covers, and everything built over the years to get there. It is not ready for everyone yet, so few chosen testers go first. Here how to apply.
+description: The first Pimalaya app that gathers every domain the project covers, and everything built over the years to get there. It is not ready for everyone yet, so a few chosen testers go first. Here how to apply.
 date: 2026-10-13
 draft: false
 ---
 
-Pimalaya has an Android app, and it is **ready to leave my phone**. Not for everyone yet: for a small group of testers, picked one by one, in a *closed alpha*.
+Pimalaya has an Android app, and it is **ready to leave my phone**. It is not for everyone yet: I am looking for a small group of testers, picked one by one, for a *closed alpha*.
 
 ![The setup, the mail list, the contacts and the calendars of Pimalaya for Android](https://blog.pimalaya.org/android/closed-alpha.webp)
 
@@ -24,11 +24,11 @@ It is **the first Pimalaya app that gathers every domain the project covers**. T
 
 pimdir deserves a few more words. It is the standard this year of NLnet support is about, and **this app is the first one to implement it fully**, both the read side and the write side: mails, contacts, calendars and files in one store, written by the sync, by every action you do, by the contacts and calendar apps of Android, and read back by every list. Till now, the specification only met tools using a part of it. Here it carries a whole PIM client, every day, and this is *the stress test it needed* before it can stop moving.
 
-None of the rest was written for this app either. It is the same I/O-free Rust code that runs the CLIs, compiled for Android, with a native shell around it. Years of splitting the logic from the interface, and here the result: *one more frontend*, and suddenly every domain fits in a pocket.
+None of the rest was written for this app either. It is the same I/O-free Rust code that runs the CLIs, compiled for Android, with a native shell around it. Years of splitting the logic from the interface, and here the result: the phone is just *one more frontend*.
 
 ## What it is
 
-**One app for your mails, contacts and calendars**, on the providers you already use:
+It is **one app for your mails, contacts and calendars**, on the providers you already use:
 
 | Provider | Mail | Contacts | Calendars |
 |----------|------|----------|-----------|
@@ -37,17 +37,17 @@ None of the rest was written for this app either. It is the same I/O-free Rust c
 | Fastmail, and any JMAP server | JMAP | JMAP | JMAP |
 | Any standard provider | IMAP and SMTP | CardDAV | CalDAV |
 
-You type your email address, and the app *finds the rest*: servers, protocols, sign-in. Then one tick per domain, and you are in.
+You type your email address, and the app finds the rest (servers, protocols, sign-in). Then you tick the domains you want, and that's it.
 
 Every account lands in **one merged view per domain**: one mail list, one contact list, one agenda, one place for all the attachments you ever received. Contacts and calendars can also be mirrored to the Android apps, both ways.
 
 Everything lives **on the phone**. Lists show up instantly from the local store, and every action is a local write: reading, flagging, deleting, sending, editing a contact, creating an event. It all works *without any network*, and goes out with the next sync. The sync reconciles with a **three-way merge**, so an edit made offline survives instead of being silently overwritten.
 
-And it is **private**: no account on our side, no analytics, no ads. The app talks to your providers, and to nobody else.
+And it is **private**: no Pimalaya account, no analytics, no ads. The app talks to your providers, and to nobody else.
 
 ## Why closed, and why alpha
 
-Because it is *not ready for everyone*. It works every day, on my phone and on few others, but:
+Because it is *not ready for everyone* yet. It works every day, on my phone and on a few others, but:
 
 - **The store may change** between versions, which can mean starting over with a fresh sync.
 - Composing is **plain text only**, without attachments nor drafts.
@@ -55,7 +55,7 @@ Because it is *not ready for everyone*. It works every day, on my phone and on f
 - Mails sync on **Wi-Fi only** for now.
 - And some provider, some server or some phone out there will break it in ways I did not see yet.
 
-This last point is the whole reason of this alpha. What I need now is not volume, it is **coverage**: the providers, the servers and the phones I do not have. A wide open beta would bury the useful reports under the noise of missing features I already know about. Few testers who really use it and tell me what goes wrong are worth way more.
+This last point is the whole reason for this alpha. What I need now is **coverage** more than volume: the providers, the servers and the phones I do not have. A wide open beta would bury the useful reports under the noise of missing features I already know about. Few testers who really use it and tell me what goes wrong are worth way more.
 
 ## How to apply
 
@@ -72,7 +72,7 @@ You prefer to skip Google Play, or you do not want to wait? You can also **insta
 
 ## To summarize
 
-**Mails, contacts, calendars, sync and notifications, in one app, on your own providers, offline first and private.** Years of libs finally meeting in one place, and the first full implementation of pimdir. It is early, it is rough, and it needs few good testers before it needs many.
+The app brings **mails, contacts, calendars, sync and notifications in one place, on your own providers, offline first and private**. It is the first time years of libs meet in one app, and the first full implementation of pimdir. It is still early and rough, and it needs a few good testers before it needs many.
 
 Special thanks to NLnet and to the NGI programs for the financial support behind the whole stack, year after year. Feel free to follow along here, or on [Matrix](https://matrix.to/#/#pimalaya:matrix.org) and [Mastodon](https://fosstodon.org/@pimalaya)!
 
@@ -85,7 +85,7 @@ The app followed the same day: it now creates and checks its store at storage `v
 - The "store may change between versions" warning above is over for the format itself: the schema version 1 never changes, any future change will be a migration.
 - But a store written by a draft version of pimdir is refused, never migrated. Before updating, sync and make sure the outbox is empty. The app will then ask you to reinstall, and it creates a new store that syncs from scratch.
 
-Few limitations listed above are gone as well:
+A few limitations listed above are gone as well:
 
 - A JMAP account can now send, and its calendars take writes.
 - The composer is not plain text only anymore: a message using formatting is sent as plain text plus HTML.

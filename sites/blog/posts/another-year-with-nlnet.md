@@ -12,7 +12,7 @@ What follows is a *direction*, not a roadmap. The detailed plan still needs to b
 
 ## Consolidating what already exists
 
-The least exciting part of the year, but probably *the most valuable* one.
+This is the least visible part of the year, but probably *the most valuable* one.
 
 Pimalaya is now a quite wide set of low-level Rust libs:
 
@@ -24,7 +24,7 @@ Pimalaya is now a quite wide set of low-level Rust libs:
 
 They all share the same architecture: **I/O-free coroutines**. These are state machines that hold the whole protocol logic but never do any I/O by themselves, plus a thin reference client that serves their requests. This way the same IMAP code runs in a blocking CLI, in an async daemon, and behind a JNI transport on Android, *without rewriting anything per runtime*.
 
-This set is already solid. What it needs now is not more surface but **more depth**: stable published APIs, real documentation on docs.rs, tests that actually mean something, fewer dependents stuck in the middle of a migration, and releases that people can pin. Consolidation is what turns a bunch of promising crates into a stack someone else can build on. And that is the whole point of building it in the open.
+This set is already solid. What it needs now is **more depth** rather than more libs: stable published APIs, real documentation on docs.rs, tests that actually mean something, fewer dependents stuck in the middle of a migration, and releases that people can pin. I think this is what turns a bunch of crates into a stack someone else can build on, which is the whole point of building it in the open.
 
 ## pimdir, a standard for PIM on disk
 
@@ -42,7 +42,7 @@ Pimdir keeps what those layouts got right (big immutable contents next to the in
 - pimdir.db, a SQLite database holding collections, items, bindings per source and sync checkpoints.
 - objects/, a content-addressed blob directory holding the item bodies, one immutable file per content hash, sharded on 2 levels.
 
-SQLite is a deliberate choice: its file format is the same byte for byte on every OS and architecture, and it is supposed to stay stable till 2050. *You copy a store, you do not run a server.*
+SQLite is a deliberate choice: its file format is the same byte for byte on every OS and architecture, and it is supposed to stay stable till 2050. This way you just copy a store, there is no server to run.
 
 Few ideas do most of the work:
 
@@ -80,7 +80,7 @@ Tasks could be the next one, and for cheap: a to-do is a VTODO, which the iCalen
 
 ## Higher interfaces
 
-Users see none of the above. They see interfaces, and this is where the layering finally pays off.
+Users do not see any of this: they see interfaces, and this is where the layering finally pays off.
 
 The terminal is well covered: a CLI, a TUI, editor plugins. What is missing is everything else. There is a native GTK4 and libAdwaita desktop app for Linux, and Android apps for mails, contacts and calendars merging into one client. Both are being replanned on io-replica and io-pimdir, which is exactly the shape I want: an interface should be **a view over the local store**, fast and useful without any network, with the sync running *behind* it, not in front of it.
 
@@ -88,15 +88,15 @@ An offline-first store is what makes a mobile client bearable and a desktop clie
 
 ## To summarize
 
-**One store format, one sync engine, more domains behind them, and interfaces that are finally just views.** This is where the coming year points to.
+One store format, one sync engine, more domains behind them, and interfaces that are finally just views: **this is the direction for the coming year**.
 
 It is a direction, *not a plan*: the specification is a draft, priorities will move when the work meets reality, and the detailed roadmap still needs to be defined. What is sure is that everything lands in the open, under free licences, as it always did.
 
-Special thanks to NLnet and to the NGI programs for making this slow, invisible but essential part possible. Feel free to follow along here, or on [Matrix](https://matrix.to/#/#pimalaya:matrix.org) and [Mastodon](https://fosstodon.org/@pimalaya)!
+Special thanks to NLnet and to the NGI programs for making this slow and invisible work possible. Feel free to follow along here, or on [Matrix](https://matrix.to/#/#pimalaya:matrix.org) and [Mastodon](https://fosstodon.org/@pimalaya)!
 
 ## Update (2026-11-26)
 
-Few things changed since this post:
+A few things changed since this post:
 
 - **pimdir is not a draft anymore.** Storage, sync and search reached their `v1` together on the 26th of November, with io-pimdir `v1.0.0` as the Rust implementation. See [Pimalaya goes stable](https://blog.pimalaya.org/pimalaya-goes-stable/).
 - **io-replica was folded into io-pimdir** on the 3rd of September: the sync engine is now the core of io-pimdir, and the io-replica repository is archived.
