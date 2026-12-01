@@ -139,7 +139,7 @@ export function EcosystemPage() {
               Pimalaya organisation
             </a>
             : what you can install today, what is brewing, and what has been
-            retired. Statuses are curated by hand; when in doubt, the
+            retired. Statuses are maintained by hand, so when in doubt, the
             repository's README is the truth.
           </p>
           <ul className="facts">
@@ -247,11 +247,11 @@ export function EcosystemPage() {
             The foundation <span className="section__count">{libraries.length}</span>
           </h2>
           <p className="section__lead">
-            Every app is a thin frontend over these Rust crates. A curated
-            selection, as the organisation holds more (per-store coroutines,
-            toolkit crates, experiments). The io- prefix marks I/O-free,
-            sans-I/O coroutine libraries: you bring the sockets, they bring
-            the protocol.
+            Every app is a thin frontend over these Rust crates. This is a
+            curated selection: the organisation holds more (per-store
+            coroutines, toolkit crates, experiments). The io- prefix marks
+            I/O-free (sans-I/O) coroutine libraries: you bring the sockets,
+            they bring the protocol.
           </p>
           <ProductTable products={libraries} />
         </div>
@@ -302,9 +302,9 @@ export function EcosystemPage() {
             Kept for history <span className="section__count">{retired.length}</span>
           </h2>
           <p className="section__lead">
-            Public for existing users, but receiving no new features. Frozen
-            aggregators are superseded by protocol-direct clients; deprecated
-            crates should not be depended on.
+            They stay public for existing users, but get no new features.
+            Frozen aggregators are superseded by protocol-direct clients, and
+            deprecated crates should not be depended on.
           </p>
           <ProductTable products={retired} />
         </div>
@@ -315,8 +315,8 @@ export function EcosystemPage() {
           <span className="eyebrow">Experiments</span>
           <h2 className="section__title">One idea each, before the roadmap</h2>
           <p className="section__lead">
-            Running on the side, each experiment validates one idea before it
-            is allowed to shape the roadmap.
+            Each experiment runs on the side and validates one idea, before
+            this idea can shape the roadmap.
           </p>
           <ul className="section__body eco__experiments">
             <li className="panel">

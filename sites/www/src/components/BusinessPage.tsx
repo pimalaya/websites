@@ -55,7 +55,7 @@ const limits = [
   },
   {
     title: '24/7 support.',
-    text: 'Pimalaya is a small team; response targets are agreed per contract, in days.',
+    text: 'Pimalaya is a small team: response targets are agreed per contract, in days.',
   },
 ]
 
@@ -104,9 +104,10 @@ export function BusinessPage() {
             </h1>
             <p className="page-head__lead">
               The ecosystem keeps moving, we keep you working. The code is
-              free and stays free. What we sell is what does not come with it:
-              your servers, apps and integrations tested on every change, your
-              bugs first, maintained for you year after year.
+              free and will stay free. What we sell is what does not come with
+              it: your servers, apps and integrations tested on every change,
+              your bugs fixed first, and all of it maintained for you year
+              after year.
             </p>
             <div className="page-head__cta">
               <Button href={mailto('Partnership')} size="lg">
@@ -173,9 +174,10 @@ export function BusinessPage() {
               <span className="eyebrow">What we bring</span>
               <h2 className="section__title">The quirks are already found</h2>
               <p className="panel__lead">
-                Since 2022, <strong>{LIB_COUNT} libraries</strong> written
+                Since 2022, we have written{' '}
+                <strong>{LIB_COUNT} libraries</strong>{' '}
                 from the RFCs up (IMAP, SMTP, JMAP, CardDAV, CalDAV, OAuth,
-                discovery) and tested against the providers people use, on
+                discovery), tested against the providers people use, on
                 accounts kept for testing alone. A partnership puts yours
                 first, for less than the weeks an engineer would spend on them
                 each year.

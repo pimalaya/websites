@@ -71,8 +71,8 @@ export function CommunityPage() {
           <span className="eyebrow">Community</span>
           <h1 className="page-head__title">Talk, follow, contribute, build</h1>
           <p className="page-head__lead">
-            Pimalaya is built in the open. Here is where the conversation
-            happens and how to take part in it.
+            Pimalaya is built in the open. Here is where people talk about
+            it, and how to take part.
           </p>
         </div>
       </section>

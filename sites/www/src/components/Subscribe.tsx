@@ -45,8 +45,8 @@ export function Subscribe() {
           <span className="eyebrow">Follow along</span>
           <h2 className="subscribe__title">Where the project talks</h2>
           <p className="subscribe__lead">
-            News lives on the blog; everything else points to it. Read it in
-            your feed reader or get new posts by email.
+            News lives on the blog, everything else points to it. Read it in
+            your feed reader, or get new posts by email.
           </p>
           <div className="subscribe__actions">
             <Button

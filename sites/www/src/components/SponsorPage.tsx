@@ -54,10 +54,11 @@ export function SponsorPage() {
                 Pimalaya is free software, funded by the people who rely on it
               </h1>
               <p className="page-head__lead">
-                Grants pay for named pieces of work, for a fixed period.
+                Grants pay for precise pieces of work, for a fixed period.
                 Partnerships pay for what a company needs from us: its servers
-                tested, its bugs first. Donations pay for everything else, and
-                everything after. This is where you fund it.
+                tested, its bugs fixed first. Donations pay for everything else,
+                including the work that goes on once a grant ends. Here is how
+                you can give.
               </p>
             </div>
 
@@ -98,8 +99,8 @@ export function SponsorPage() {
             ))}
           </ul>
           <p className="note">
-            Recurring support is worth more than the same amount given once:
-            it is the only kind that can be planned around. Building on
+            Recurring support helps more than the same amount given once,
+            because it is the only kind I can plan around. Building on
             Pimalaya, or running a mail service? See the{' '}
             <a href="/business/">partnerships</a> instead.
           </p>
@@ -130,28 +131,27 @@ export function SponsorPage() {
           </ul>
           <div className="section__body prose-block">
             <p>
-              Most of that count is the layer nobody sees, I/O-free Rust
-              libraries written <em>from the RFCs up</em>, and it is{' '}
-              <strong>most of the work</strong>.
+              Most of that count is the layer nobody sees (I/O-free Rust
+              libraries written <em>from the RFCs up</em>), and this is where{' '}
+              <strong>most of the work</strong> goes.
             </p>
             <p>
-              All of it is free software, MIT or Apache-2.0.{' '}
-              <strong>No paid tier, no telemetry, no gate.</strong> That is not
-              going to change, and no amount of sponsorship unlocks anything,
-              because there is nothing locked.
+              All of it is free software, MIT or Apache-2.0, with{' '}
+              <strong>no paid tier and no telemetry</strong>. This will not
+              change: sponsoring does not unlock anything, because nothing is
+              locked.
             </p>
             <p>
-              What it costs is <strong>time</strong>, and time is exactly what
-              grants and donations buy. Every hour on a protocol edge case, a
-              provider's quirk, a bug you reported, exists because somebody{' '}
-              <em>funded it</em>. Sponsorship is what turns your use of these
-              tools into <strong>more of those hours</strong>.
+              What it costs is <strong>time</strong>, and this is what grants
+              and donations buy. Every hour spent on a protocol edge case, a
+              provider quirk or a bug you reported was <em>funded</em> by
+              someone. Sponsoring gives me <strong>more of those hours</strong>.
             </p>
             <p>
-              Sponsorship also pays for{' '}
-              <strong>dedicated accounts at Microsoft and Google</strong>, so
-              every release is tested against the real services, end to end,{' '}
-              <em>without ever touching anyone's data</em>.
+              Sponsoring also pays for{' '}
+              <strong>dedicated accounts at Microsoft and Google</strong>, so I
+              can test every release end to end against the real services,{' '}
+              <em>without touching anyone's data</em>.
             </p>
           </div>
         </div>
@@ -163,11 +163,11 @@ export function SponsorPage() {
             <span className="eyebrow">Grants</span>
             <h2 className="section__title">What grants already cover</h2>
             <p className="section__lead">
-              Pimalaya has been funded for years by these two, and that support
-              is real. What a grant cannot cover is everything that is{' '}
-              <em>not a deliverable</em>: the issues answered, the regressions
-              chased, the crates kept released, the next protocol nobody wrote
-              a call for. That is the part sponsorship pays for.
+              Pimalaya has been funded by these two for years, and their
+              support means a lot. But a grant only covers deliverables, not
+              what is <em>around</em> them: answering issues, chasing
+              regressions, keeping crates released, or the next protocol
+              nobody wrote a call for. This is the part sponsorship pays for.
             </p>
           </div>
           <ul className="logos">
@@ -188,10 +188,10 @@ export function SponsorPage() {
             <span className="eyebrow">Beyond money</span>
             <h2 className="section__title">Other ways to contribute</h2>
             <p className="panel__lead give__beyond">
-              Money is not the only thing that keeps this going, and time given
-              directly is worth as much as time bought. A bug report with the
-              steps to reproduce it, a documentation fix, a packaging update
-              for your distribution, an answer to someone else's question in{' '}
+              Money is not the only way to help, and time given directly is
+              worth as much as time bought: a bug report with the steps to
+              reproduce it, a documentation fix, a packaging update for your
+              distribution, an answer to someone else's question in{' '}
               <a
                 href="https://matrix.to/#/#pimalaya:matrix.org"
                 target="_blank"
@@ -199,8 +199,7 @@ export function SponsorPage() {
               >
                 the Matrix room
               </a>
-              . Telling someone the tools exist counts too.{' '}
-              <strong>None of that is a consolation prize.</strong>
+              . Even telling someone the tools exist counts.
             </p>
             <div className="panel__foot">
               <Button href="/community/" variant="secondary" size="md">

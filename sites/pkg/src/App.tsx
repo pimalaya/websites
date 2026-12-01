@@ -70,10 +70,10 @@ export default function App() {
               Install the Pimalaya command-line tools
             </h1>
             <p className="pkg-masthead__lead">
-              Signed APT and DNF repositories and a Homebrew tap. Each package
-              holds the static binary of a GitHub release, with its man pages
-              and shell completions, so one repository serves every Debian,
-              Ubuntu, Fedora and RHEL version.
+              The tools are available from signed APT and DNF repositories and
+              from a Homebrew tap. Each package holds the static binary of a
+              GitHub release, with its man pages and shell completions, so one
+              repository serves every Debian, Ubuntu, Fedora and RHEL version.
             </p>
           </div>
         </section>

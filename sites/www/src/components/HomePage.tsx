@@ -119,8 +119,8 @@ export function HomePage() {
               </pre>
             </div>
             <figcaption className="hero__caption">
-              <strong>Himalaya</strong>, the flagship: manage your mail from
-              the command line. Scriptable, fast, and at home in a terminal.{' '}
+              <strong>Himalaya</strong>, the flagship: a fast CLI to manage
+              your mail, from your terminal or from your scripts.{' '}
               <a
                 href="https://github.com/pimalaya/himalaya"
                 target="_blank"
@@ -207,10 +207,11 @@ export function HomePage() {
             <span className="eyebrow">For Rust developers</span>
             <h2 className="side__title">I/O-free libraries underneath</h2>
             <p className="side__lead">
-              Every app is a thin frontend over reusable crates. Protocol logic
-              lives in sans-I/O coroutine libraries: no sockets opened, no TLS
-              imposed, no async runtime chosen for you. You drive them with
-              your own I/O: std or no_std, sync or async, desktop or Android.
+              Every app is a thin frontend over reusable crates. The protocol
+              logic lives in sans-I/O coroutine libraries: they open no socket,
+              impose no TLS and choose no async runtime for you. You drive them
+              with your own I/O, std or no_std, sync or async, desktop or
+              Android.
             </p>
             <ul className="side__crates">
               {crates.map((crate) => (
@@ -241,8 +242,8 @@ export function HomePage() {
             <span className="eyebrow">For business</span>
             <h2 className="side__title">Free software, kept working against real servers</h2>
             <p className="side__lead">
-              The code is the cheap part. Keeping it working is what costs, and
-              it costs every year.
+              Writing the code is the cheap part. What really costs is keeping
+              it working, every year.
             </p>
             <ul className="side__offers">
               {offers.map((offer) => (
@@ -307,8 +308,8 @@ export function HomePage() {
           <div className="talk__news on-dark">
             <h3 className="talk__news-title">New posts by email</h3>
             <p className="talk__news-lead">
-              News lives on the blog; the newsletter brings it to you. No
-              tracking, unsubscribe anytime.
+              News lives on the blog, and the newsletter sends you each new
+              post. No tracking, unsubscribe anytime.
             </p>
             <SubscribeForm id="home-email" />
             <p className="subscribe__powered-by">
