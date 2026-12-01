@@ -20,7 +20,11 @@ import './HomePage.css'
  * /ecosystem/, and the pain behind the offers at /business/.
  */
 
-const domains = ['Mail', 'Contacts', 'Calendar', 'Time', 'Plumbing']
+/*
+ * Preferred group order. A flagged product whose domain is missing here
+ * still shows, in a group appended after these.
+ */
+const domainOrder = ['Mail', 'Contacts', 'Calendar', 'Time', 'Plumbing']
 
 const crates = [
   'io-imap',
@@ -67,6 +71,9 @@ const channels: Channel[] = [
 
 export function HomePage() {
   const grid = [...apps, ...libraries].filter((product) => product.home)
+  const domains = [...new Set([...domainOrder, ...grid.map((product) => product.domain)])].filter(
+    (domain) => grid.some((product) => product.domain === domain),
+  )
 
   return (
     <>

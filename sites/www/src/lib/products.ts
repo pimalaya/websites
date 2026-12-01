@@ -121,7 +121,7 @@ export const apps: Product[] = [
   {
     name: 'neverest',
     repo: 'neverest',
-    domain: 'Mail + Contacts + Calendar',
+    domain: 'Plumbing',
     kind: 'CLI',
     status: 'stable',
     description:
